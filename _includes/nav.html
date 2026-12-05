@@ -1,4 +1,11 @@
+{% comment %}
+  Menu links come from _data/nav.yml, using the list for this page's language.
+  Pages without "lang" in their front matter count as English.
+{% endcomment %}
+{% assign lang = page.lang | default: "en" %}
 <nav>
-  <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
-  <a href="/Curriculum-Vitae/"{% if page.url contains "/Curriculum-Vitae/" %} aria-current="page"{% endif %}>Curriculum-Vitae</a>
+  {% for item in site.data.nav[lang] %}
+  <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+  {% endfor %}
+  {% include lang-switcher.html %}
 </nav>

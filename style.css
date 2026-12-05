@@ -244,3 +244,26 @@ footer .email {
     height: 100px;
   }
 }
+
+/* ---------- 8. Language switcher (EN · 日本語 · ไทย) ---------- */
+.lang-switcher {
+  margin-left: auto;        /* pushes the switcher to the right end of the menu */
+  display: flex;
+  gap: 0.4rem;
+  color: var(--muted);
+}
+
+nav .lang-switcher a[aria-current="true"] {
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Japanese and Thai pages: put the matching font first so characters look right */
+body:lang(ja) {
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", var(--font-body);
+}
+
+body:lang(th) {
+  font-family: "Noto Sans Thai", "Leelawadee UI", Thonburi, var(--font-body);
+  line-height: 1.8;         /* Thai marks above and below letters need a bit more room */
+}

@@ -1,0 +1,21 @@
+# Navigation links for each language.
+# The layout picks the list that matches the page's "lang" (en, ja or th).
+# To add a page to the menu, add a new "- title / url" pair under each language.
+
+en:
+  - title: Home
+    url: /
+  - title: Curriculum-Vitae
+    url: /Curriculum-Vitae/
+
+ja:
+  - title: ホーム
+    url: /ja/
+  - title: 経歴
+    url: /ja/Curriculum-Vitae/
+
+th:
+  - title: หน้าแรก
+    url: /th/
+  - title: ประวัติ
+    url: /th/Curriculum-Vitae/
