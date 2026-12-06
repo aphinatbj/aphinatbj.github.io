@@ -1,5 +1,8 @@
 <footer>
-  {% unless page.url == "/" %}<p><a href="/">Back to home</a></p>{% endunless %}
+  {% comment %} On sub-pages, link back to the home page of the same language {% endcomment %}
+  {% assign home = "/" %}
+  {% if page.lang == "ja" or page.lang == "th" %}{% assign home = "/" | append: page.lang | append: "/" %}{% endif %}
+  {% unless page.url == home %}<p><a href="{{ home }}">Back to home</a></p>{% endunless %}
   <p>&copy; {{ site.time | date: "%Y" }} Aphinat</p>
   <p><span class="email">bj.apinut&#64;gmail&#46;com</span></p>
 </footer>

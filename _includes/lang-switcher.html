@@ -1,0 +1,16 @@
+{% comment %}
+  Language switcher: links to the same page in each language.
+  English pages live at /..., Japanese at /ja/..., Thai at /th/...
+  "base" is the English address of this page, e.g. /Curriculum-Vitae/
+{% endcomment %}
+{% assign lang = page.lang | default: "en" %}
+{% assign base = page.url %}
+{% if lang == "ja" %}{% assign base = page.url | replace_first: "/ja/", "/" %}{% endif %}
+{% if lang == "th" %}{% assign base = page.url | replace_first: "/th/", "/" %}{% endif %}
+<span class="lang-switcher">
+  <a href="{{ base }}" lang="en" hreflang="en"{% if lang == "en" %} aria-current="true"{% endif %}>EN</a>
+  <span aria-hidden="true">·</span>
+  <a href="/ja{{ base }}" lang="ja" hreflang="ja"{% if lang == "ja" %} aria-current="true"{% endif %}>日本語</a>
+  <span aria-hidden="true">·</span>
+  <a href="/th{{ base }}" lang="th" hreflang="th"{% if lang == "th" %} aria-current="true"{% endif %}>ไทย</a>
+</span>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 
 <head>
   <meta charset="UTF-8">
@@ -7,6 +7,11 @@
   <title>{{ page.title }}</title>
   {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
   <link rel="stylesheet" href="/style.css">
+  {% comment %} Tell search engines about the other language versions of this page {% endcomment %}
+  {% assign base = page.url | replace_first: "/ja/", "/" | replace_first: "/th/", "/" %}
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ base }}">
+  <link rel="alternate" hreflang="ja" href="{{ site.url }}/ja{{ base }}">
+  <link rel="alternate" hreflang="th" href="{{ site.url }}/th{{ base }}">
 </head>
 
 <body>
